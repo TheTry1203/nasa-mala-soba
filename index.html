@@ -1472,6 +1472,96 @@
   }
   .magla-local p{ margin:0 auto; max-width:480px; font-size:15.5px; line-height:1.6; color:#d8c9a8; }
 
+  /* ---------- poruka Kristijanu: koverta + pismo ---------- */
+  .msg-envelope{
+    max-width:640px; margin:0 auto; text-align:center;
+    padding:clamp(24px,5vw,38px) clamp(18px,4vw,32px);
+    background:linear-gradient(160deg, #fffdf8, #f9efe2);
+    border:1px solid rgba(164,122,80,.32);
+    box-shadow:inset 0 0 0 6px rgba(255,252,249,.72), inset 0 0 0 7px rgba(180,119,128,.13), 0 24px 70px rgba(73,35,45,.075);
+  }
+  .envelope-art{ position:relative; width:min(340px,86%); aspect-ratio:16/10; margin:4px auto 14px; perspective:700px; }
+  .env-body{
+    position:absolute; left:0; right:0; top:22%; bottom:0; border-radius:4px;
+    background:linear-gradient(150deg, #f6e3d3, #eccabb);
+    border:1px solid rgba(164,122,80,.5);
+    box-shadow:0 14px 30px rgba(73,35,45,.14);
+  }
+  .env-body::before{
+    content:""; position:absolute; inset:0;
+    background:
+      linear-gradient(115deg, transparent 49.6%, rgba(164,122,80,.35) 50%, transparent 50.4%),
+      linear-gradient(-115deg, transparent 49.6%, rgba(164,122,80,.35) 50%, transparent 50.4%);
+  }
+  .env-flap{
+    position:absolute; left:0; right:0; top:22%; height:48%; z-index:2;
+    background:linear-gradient(180deg, #e3bda9, #dfae9c);
+    clip-path:polygon(0 0, 100% 0, 50% 100%);
+    transform-origin:top center;
+    transition:transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  .msg-envelope.open .env-flap{ transform:rotateX(180deg); }
+  .env-seal{
+    position:absolute; left:50%; top:58%; z-index:3;
+    transform:translate(-50%,-50%);
+    width:54px; height:54px; border-radius:50%;
+    display:grid; place-items:center;
+    color:#F7E7E2; font-family:var(--caps); font-size:12px; letter-spacing:.08em;
+    background:radial-gradient(circle at 35% 30%, #8A334A, #5A1A29 60%, #35101A);
+    box-shadow:inset 0 0 0 4px rgba(255,255,255,.08), 0 6px 14px rgba(58,15,25,.25);
+  }
+  .msg-envelope-note{ margin:0 auto 16px; max-width:440px; font-style:italic; font-size:17px; line-height:1.6; color:var(--ink-soft); }
+  .msg-after{ margin:18px 0 0; font-family:var(--script); font-size:clamp(24px,4vw,30px); line-height:1.3; color:var(--rose); }
+  .msg-after[hidden]{ display:none; }
+  .msg-letter{
+    max-width:640px; margin:22px auto 0;
+    padding:clamp(24px,5vw,40px);
+    background:#fffdf7;
+    border:1px solid rgba(164,122,80,.4);
+    box-shadow:inset 0 0 0 8px rgba(253,248,241,.8), inset 0 0 0 9px rgba(169,102,114,.16), var(--shadow);
+  }
+  .msg-letter[hidden]{ display:none; }
+  .msg-letter textarea{
+    width:100%; min-height:150px; resize:vertical;
+    padding:10px 2px; margin-top:6px;
+    border:0; border-bottom:1px solid rgba(155,107,63,.5);
+    background:transparent; color:var(--ink);
+    font-family:var(--serif); font-size:19px; line-height:1.65; outline:none; border-radius:0;
+  }
+  .msg-letter textarea:focus{ border-bottom-color:var(--wine); }
+  .msg-count{ margin-top:5px; text-align:right; font-size:12px; color:var(--gold); }
+  .msg-row{ display:flex; flex-wrap:wrap; gap:14px; margin-top:16px; }
+  .msg-field{ flex:1 1 200px; }
+  .msg-field label{
+    display:block; font-family:var(--caps); font-size:8px;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--gold);
+  }
+  .msg-field input, .msg-field select{
+    width:100%; margin-top:5px; padding:10px 2px;
+    border:0; border-bottom:1px solid rgba(155,107,63,.5); border-radius:0;
+    background:transparent; color:var(--ink);
+    font-family:var(--serif); font-size:17px; outline:none;
+  }
+  .msg-field input:focus, .msg-field select:focus{ border-bottom-color:var(--wine); }
+  .msg-actions{ margin-top:20px; text-align:center; }
+  .msg-status{ min-height:26px; margin:10px 0 0; text-align:center; font-style:italic; font-size:15.5px; color:var(--ink-soft); }
+  .msg-status.ok{ color:#3d6b35; }
+  .msg-status.err{ color:#8D3A47; }
+  .msg-note{ margin:6px 0 0; text-align:center; font-size:13px; font-style:italic; color:rgba(92,71,72,.65); }
+
+  /* admin pregled njenih poruka (u modalu) */
+  .admin-msg{
+    margin:12px 0; padding:14px 16px; text-align:left;
+    background:rgba(255,255,255,.75); border:1px solid rgba(164,122,80,.32);
+  }
+  .admin-msg-meta{
+    margin:0 0 8px; font-family:var(--caps); font-size:7.5px;
+    letter-spacing:.16em; text-transform:uppercase; color:var(--gold);
+  }
+  .admin-msg-body{ margin:0 0 8px; font-size:17px; line-height:1.6; color:var(--ink); white-space:pre-wrap; }
+  .admin-msg-sign{ margin:0; font-family:var(--script); font-size:23px; line-height:1.2; color:var(--rose); }
+  .admin-del{ margin-top:10px; padding:6px 11px; font-size:8px; }
+
 </style>
 </head>
 <body class="locked">
@@ -1579,6 +1669,7 @@
       <a href="#sitnice">Sitnice</a>
       <a href="#novogodina">Nova godina</a>
       <a href="#muzika">Magla</a>
+      <a href="#poruka">Poruka</a>
       <a href="#pismo">Pismo</a>
     </nav>
   </header>
@@ -1600,6 +1691,7 @@
           <a href="#novogodina">✨ Nova godina i pečenka</a>
           <a href="#muzika">🎵 Naša Magla</a>
           <a href="#igra">🛎️ Praznične igre</a>
+          <a href="#poruka">💌 Napiši Kristijanu</a>
         </nav>
         <nav class="toc" aria-label="Poglavlja">
           <a href="#prica"><b>I</b><span>Naša priča</span></a>
@@ -1975,6 +2067,57 @@
       </div>
     </section>
 
+    <section id="poruka" class="chapter">
+      <div class="chapter-inner">
+        <header class="chapter-head reveal visible">
+          <p class="chapter-num">💌 Za tebe da napišeš</p>
+          <h2 class="chapter-title">Napiši Kristijanu</h2>
+          <p class="chapter-sub">Otvori kovertu i napiši šta ti je na srcu. Obećavam da ću čitati pažljivo.</p>
+        </header>
+
+        <div class="msg-envelope reveal visible" id="msg-envelope">
+          <div class="envelope-art" aria-hidden="true">
+            <div class="env-body"></div>
+            <div class="env-flap"></div>
+            <div class="env-seal">K·T</div>
+          </div>
+          <p class="msg-envelope-note">Ovo je tvoja koverta u našoj maloj sobi. Šta god da napišeš — stiže pravo meni.</p>
+          <button id="msg-open" class="ghost-btn" type="button">Otvori kovertu 💌</button>
+          <p id="msg-after" class="msg-after" hidden>Pismo je zapečaćeno i na putu do mene 💌<br><button id="msg-again" class="ghost-btn" type="button" style="margin-top:12px">Napiši još jedno</button></p>
+        </div>
+
+        <div id="msg-letter" class="msg-letter" hidden>
+          <p class="letter-date" id="msg-date"></p>
+          <h3 class="letter-script">Dragi Kristijane,</h3>
+          <label class="sr-only" for="msg-text">Tvoja poruka</label>
+          <textarea id="msg-text" maxlength="1000" placeholder="Piši mi ovde… šta si danas radila, šta te muči, šta te nasmejalo. Sve."></textarea>
+          <div class="msg-count"><span id="msg-count">0</span> / 1000</div>
+          <div class="msg-row">
+            <div class="msg-field">
+              <label for="msg-name">Potpis</label>
+              <input id="msg-name" type="text" value="Njanjavko" maxlength="60" spellcheck="false">
+            </div>
+            <div class="msg-field">
+              <label for="msg-mood">Kako si raspoložena?</label>
+              <select id="msg-mood">
+                <option value="Samo da pišem">Samo da pišem</option>
+                <option value="Srećna sam">Srećna sam</option>
+                <option value="Nedostaješ mi">Nedostaješ mi</option>
+                <option value="Tužna sam">Tužna sam</option>
+                <option value="Besna sam (ali te volim)">Besna sam (ali te volim)</option>
+                <option value="Ne mogu da spavam">Ne mogu da spavam</option>
+              </select>
+            </div>
+          </div>
+          <div class="msg-actions">
+            <button id="msg-send" class="ghost-btn" type="button">Zapečati i pošalji ❤️</button>
+          </div>
+          <p id="msg-status" class="msg-status" aria-live="polite"></p>
+          <p class="msg-note">Dok kucaš, poruka se sama čuva na ovom uređaju — ako zatvoriš stranicu, nastavićeš tačno gde si stala.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="pismo" class="chapter">
       <div class="chapter-inner">
         <header class="chapter-head reveal visible">
@@ -2017,6 +2160,7 @@
     <button id="edit-add" type="button">+ Dodaj pasus</button>
     <button id="edit-download" class="edit-save" type="button">Preuzmi HTML</button>
     <button id="edit-reset" type="button">Očisti</button>
+    <button id="msg-admin-btn" type="button">💌 Njene poruke</button>
     <button id="edit-done" type="button">Završi</button>
   </div>
 </div>
@@ -3683,6 +3827,306 @@
   canvas.addEventListener('pointerdown', function(){ spin(); });
 
   resize();
+})();
+</script>
+<script>
+/* Supabase baza za poruke od Tijane — popunjava se kad projekat bude napravljen.
+   Anon ključ je po dizajnu javan; poruke štite RLS pravila u bazi. */
+window.NMS_SUPABASE = { url: 'https://pqmfsjnpxhpiqedhujto.supabase.co', anonKey: 'sb_publishable_rZ3ar1bclBZOI69D_raCoA_VxCsHnOS' };
+</script>
+
+<script>
+/* ---------- poruka Kristijanu + pregled njenih poruka ---------- */
+(function(){
+  'use strict';
+  var envelopeEl = document.getElementById('msg-envelope');
+  var openBtn = document.getElementById('msg-open');
+  var againBtn = document.getElementById('msg-again');
+  var afterEl = document.getElementById('msg-after');
+  var letterEl = document.getElementById('msg-letter');
+  var dateEl = document.getElementById('msg-date');
+  var textEl = document.getElementById('msg-text');
+  var countEl = document.getElementById('msg-count');
+  var nameEl = document.getElementById('msg-name');
+  var moodEl = document.getElementById('msg-mood');
+  var sendBtn = document.getElementById('msg-send');
+  var statusEl = document.getElementById('msg-status');
+  var adminBtn = document.getElementById('msg-admin-btn');
+  if(!letterEl || !textEl || !sendBtn) return;
+
+  var DRAFT_KEY = 'nms-her-letter-draft-v2';
+  var TOKEN_KEY = 'nms-sb-token';
+
+  function sbConfig(){
+    var c = window.NMS_SUPABASE || {};
+    var url = (c.url || '').replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
+    return { url: url, anonKey: c.anonKey || '' };
+  }
+  function sbReady(){ var c = sbConfig(); return !!(c.url && c.anonKey); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(v){ return (v < 10 ? '0' : '') + v; }
+  function todayStr(){
+    var d = new Date();
+    return pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear() + '.';
+  }
+  function fmtDateTime(iso){
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return '';
+    return pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear() + '. · ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function setStatus(msg, cls){
+    if(!statusEl) return;
+    statusEl.textContent = msg || '';
+    statusEl.className = 'msg-status' + (cls ? ' ' + cls : '');
+  }
+  function updateCount(){
+    if(countEl) countEl.textContent = textEl.value.length;
+  }
+
+  if(dateEl) dateEl.textContent = todayStr();
+
+  function saveDraft(){
+    try{
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        t: textEl.value,
+        n: nameEl ? nameEl.value : '',
+        m: moodEl ? moodEl.value : ''
+      }));
+    }catch(e){}
+    updateCount();
+  }
+  function clearDraft(){
+    try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
+  }
+  function restoreDraft(){
+    try{
+      var draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      if(draft){
+        if(typeof draft.t === 'string') textEl.value = draft.t;
+        if(nameEl && typeof draft.n === 'string' && draft.n) nameEl.value = draft.n;
+        if(moodEl && typeof draft.m === 'string' && draft.m) moodEl.value = draft.m;
+      }
+    }catch(e){}
+    updateCount();
+  }
+  restoreDraft();
+
+  textEl.addEventListener('input', saveDraft);
+  if(nameEl) nameEl.addEventListener('input', saveDraft);
+  if(moodEl) moodEl.addEventListener('change', saveDraft);
+
+  if(openBtn){
+    openBtn.addEventListener('click', function(){
+      if(envelopeEl) envelopeEl.classList.add('open');
+      letterEl.hidden = false;
+      openBtn.hidden = true;
+      letterEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function(){ textEl.focus(); }, 350);
+    });
+  }
+
+  if(againBtn){
+    againBtn.addEventListener('click', function(){
+      textEl.value = '';
+      if(nameEl) nameEl.value = 'Njanjavko';
+      if(moodEl) moodEl.selectedIndex = 0;
+      clearDraft();
+      updateCount();
+      setStatus('', '');
+      if(afterEl) afterEl.hidden = true;
+      letterEl.hidden = false;
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Zapečati i pošalji ❤️';
+      letterEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function(){ textEl.focus(); }, 350);
+    });
+  }
+
+  sendBtn.addEventListener('click', function(){
+    var text = textEl.value.trim();
+    if(!text){
+      setStatus('Napiši prvo bar rečenicu-dve…', 'err');
+      textEl.focus();
+      return;
+    }
+    if(!sbReady()){
+      setStatus('Poruka je sačuvana ovde, na ovom uređaju. Baza još nije povezana, pa ne mogu da je pošaljem dalje — ali tekst ti je sačuvan i nećeš ga izgubiti.', 'err');
+      return;
+    }
+    var cfg = sbConfig();
+    var oldLabel = sendBtn.textContent;
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'Šaljem…';
+    setStatus('', '');
+    fetch(cfg.url + '/rest/v1/messages', {
+      method: 'POST',
+      headers: {
+        'apikey': cfg.anonKey,
+        'Authorization': 'Bearer ' + cfg.anonKey,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({
+        body: text,
+        signature: nameEl ? (nameEl.value.trim() || null) : null,
+        mood: moodEl ? (moodEl.value || null) : null,
+        page: 'novogodisnja'
+      })
+    }).then(function(resp){
+      if(!resp.ok) throw new Error('http ' + resp.status);
+      clearDraft();
+      setStatus('Poslato! ❤️ Pročitaću čim uđem u našu sobu.', 'ok');
+      sendBtn.textContent = 'Poslato ❤️';
+      setTimeout(function(){
+        letterEl.hidden = true;
+        if(afterEl) afterEl.hidden = false;
+        if(envelopeEl) envelopeEl.classList.add('open');
+        sendBtn.disabled = false;
+        sendBtn.textContent = oldLabel;
+      }, 1500);
+    }).catch(function(){
+      setStatus('Nešto nije uspelo. Pokušaj opet za minut — tvoja poruka je i dalje sačuvana ovde.', 'err');
+      sendBtn.disabled = false;
+      sendBtn.textContent = oldLabel;
+    });
+  });
+
+  /* ---------- pregled njenih poruka (samo za Kristijana) ---------- */
+  function openAdminModal(kicker, title, bodyHTML){
+    var modal = document.getElementById('modal');
+    if(!modal) return;
+    var kEl = document.getElementById('modal-kicker');
+    var tEl = document.getElementById('modal-title');
+    var bEl = document.getElementById('modal-body');
+    if(kEl) kEl.textContent = kicker;
+    if(tEl) tEl.textContent = title;
+    if(bEl) bEl.innerHTML = bodyHTML;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function bindLogout(){
+    var b = document.getElementById('adm-logout');
+    if(!b) return;
+    b.addEventListener('click', function(){
+      try{ sessionStorage.removeItem(TOKEN_KEY); }catch(e){}
+      var modal = document.getElementById('modal');
+      if(modal){ modal.hidden = true; document.body.style.overflow = ''; }
+    });
+  }
+  function renderLogin(errText){
+    openAdminModal('Njene poruke', 'Prvo se prijavi',
+      '<p>Samo za Kristijana. Upiši email i šifru svog naloga.</p>' +
+      '<label class="auth-field">Email<input id="adm-email" type="email" autocomplete="username" spellcheck="false"></label>' +
+      '<label class="auth-field">Šifra<input id="adm-pass" type="password" autocomplete="current-password"></label>' +
+      '<p id="adm-err" class="auth-error" role="alert">' + esc(errText || '') + '</p>' +
+      '<button id="adm-login" class="ghost-btn" type="button">Prijavi se</button> ' +
+      '<button class="ghost-btn" type="button" data-close>Otkaži</button>');
+    var loginBtn = document.getElementById('adm-login');
+    if(loginBtn) loginBtn.addEventListener('click', doLogin);
+    var emailInput = document.getElementById('adm-email');
+    if(emailInput) emailInput.focus();
+  }
+  function doLogin(){
+    var cfg = sbConfig();
+    var emailEl = document.getElementById('adm-email');
+    var passEl = document.getElementById('adm-pass');
+    var errEl = document.getElementById('adm-err');
+    var email = emailEl ? emailEl.value.trim() : '';
+    var pass = passEl ? passEl.value : '';
+    fetch(cfg.url + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: { 'apikey': cfg.anonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, password: pass })
+    }).then(function(resp){
+      if(!resp.ok) throw new Error('bad login');
+      return resp.json();
+    }).then(function(data){
+      if(!data.access_token) throw new Error('no token');
+      try{ sessionStorage.setItem(TOKEN_KEY, data.access_token); }catch(e){}
+      loadMessages();
+    }).catch(function(){
+      if(errEl) errEl.textContent = 'Pogrešan email ili šifra.';
+      if(passEl){ passEl.value = ''; passEl.focus(); }
+    });
+  }
+  function loadMessages(){
+    var cfg = sbConfig();
+    var token = '';
+    try{ token = sessionStorage.getItem(TOKEN_KEY) || ''; }catch(e){}
+    if(!token){ renderLogin(''); return; }
+    openAdminModal('Njene poruke', 'Učitavam…', '<p>Jednu sekundu…</p>');
+    fetch(cfg.url + '/rest/v1/messages?select=*&order=created_at.desc&limit=50', {
+      headers: { 'apikey': cfg.anonKey, 'Authorization': 'Bearer ' + token }
+    }).then(function(resp){
+      if(resp.status === 401){
+        try{ sessionStorage.removeItem(TOKEN_KEY); }catch(e){}
+        renderLogin('Sesija je istekla — prijavi se opet.');
+        return null;
+      }
+      if(!resp.ok) throw new Error('http ' + resp.status);
+      return resp.json();
+    }).then(function(rows){
+      if(!rows) return;
+      if(!rows.length){
+        openAdminModal('Njene poruke', 'Još nema poruka',
+          '<p>Još nema poruka. Kad Tijana napiše prvu — biće ovde, zapečaćena i čekajući tebe 💌</p>' +
+          '<button id="adm-logout" class="ghost-btn" type="button">Odjavi se</button> ' +
+          '<button class="ghost-btn" type="button" data-close>Zatvori</button>');
+        bindLogout();
+        return;
+      }
+      var html = '';
+      rows.forEach(function(m){
+        var meta = fmtDateTime(m.created_at) + (m.mood ? ' · ' + esc(m.mood) : '');
+        html += '<div class="admin-msg">' +
+          '<p class="admin-msg-meta">' + meta + '</p>' +
+          '<p class="admin-msg-body">' + esc(m.body) + '</p>' +
+          (m.signature ? '<p class="admin-msg-sign">' + esc(m.signature) + '</p>' : '') +
+          '<button class="ghost-btn admin-del" type="button" data-del="' + esc(m.id) + '">Obriši poruku</button>' +
+          '</div>';
+      });
+      html += '<p style="text-align:center;margin-top:16px">' +
+        '<button id="adm-logout" class="ghost-btn" type="button">Odjavi se</button> ' +
+        '<button class="ghost-btn" type="button" data-close>Zatvori</button></p>';
+      openAdminModal('Njene poruke (' + rows.length + ')', 'Od Tijane 💌', html);
+      document.querySelectorAll('[data-del]').forEach(function(b){
+        b.addEventListener('click', function(){ deleteMessage(b.getAttribute('data-del')); });
+      });
+      bindLogout();
+    }).catch(function(){
+      openAdminModal('Njene poruke', 'Nešto nije uspelo',
+        '<p>Nisam mogao da učitam poruke. Proveri vezu pa probaj opet.</p>' +
+        '<button class="ghost-btn" type="button" data-close>Zatvori</button>');
+    });
+  }
+  function deleteMessage(id){
+    var cfg = sbConfig();
+    var token = '';
+    try{ token = sessionStorage.getItem(TOKEN_KEY) || ''; }catch(e){}
+    fetch(cfg.url + '/rest/v1/messages?id=eq.' + encodeURIComponent(id), {
+      method: 'DELETE',
+      headers: { 'apikey': cfg.anonKey, 'Authorization': 'Bearer ' + token }
+    }).then(function(resp){
+      if(resp.status === 401){ renderLogin('Sesija je istekla — prijavi se opet.'); return; }
+      loadMessages();
+    }).catch(function(){ loadMessages(); });
+  }
+
+  if(adminBtn){
+    adminBtn.addEventListener('click', function(){
+      if(!sbReady()){
+        openAdminModal('Njene poruke', 'Baza još nije povezana',
+          '<p>Ovaj deo se povezuje sa Supabase bazom čim se ubace adresa projekta i anon ključ. Do tada poruke ostaju samo na uređaju onoga ko ih piše.</p>' +
+          '<button class="ghost-btn" type="button" data-close>Zatvori</button>');
+        return;
+      }
+      loadMessages();
+    });
+  }
 })();
 </script>
 </body></html>
