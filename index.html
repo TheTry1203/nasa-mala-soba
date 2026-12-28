@@ -1562,6 +1562,18 @@
   .admin-msg-sign{ margin:0; font-family:var(--script); font-size:23px; line-height:1.2; color:var(--rose); }
   .admin-del{ margin-top:10px; padding:6px 11px; font-size:8px; }
 
+  /* novogodisnje pismo u zapečaćenoj koverti */
+  .ny-letter-panel{ display:flex; flex-direction:column; justify-content:center; }
+  .ny-sealed{ text-align:center; }
+  .ny-sealed[hidden]{ display:none; }
+  .ny-sealed-kicker{
+    margin:0 0 14px; font-family:var(--caps); font-size:10px;
+    letter-spacing:.28em; text-transform:uppercase; color:var(--gold);
+  }
+  #ny-letter-panel.open .env-flap{ transform:rotateX(180deg); }
+  .ny-letter-body[hidden]{ display:none; }
+  .ny-letter-body{ animation:storyIn .7s ease both; }
+
 </style>
 </head>
 <body class="locked">
@@ -1981,7 +1993,18 @@
             </svg>
           </div>
 
-          <div class="ny-panel">
+          <div class="ny-panel ny-letter-panel" id="ny-letter-panel">
+            <div class="ny-sealed" id="ny-sealed">
+              <p class="ny-sealed-kicker">Novogodišnje pismo</p>
+              <div class="envelope-art" aria-hidden="true">
+                <div class="env-body"></div>
+                <div class="env-flap"></div>
+                <div class="env-seal">K·T</div>
+              </div>
+              <p class="msg-envelope-note">Za tebe, Njanjavko. Jedno pismo koje se otvara samo kad si spremna.</p>
+              <button id="ny-open-letter" class="ghost-btn" type="button" aria-controls="ny-letter-body" aria-expanded="false">Otvori pismo 💌</button>
+            </div>
+            <div class="ny-letter-body" id="ny-letter-body" hidden>
             <h3>Srećna nova godina, Njanjavko</h3>
             <p>Kada ponoć otkuca, neću poželeti ništa veliko, nedostižno ni daleko. Poželeću samo da i kroz sve dane koji dolaze imam baš tebe. Da imam kome da se javim kada mi dan ne bude po volji, čiju ruku da potražim kada mi zatreba mir, s kim da podelim i najlepše trenutke i one sasvim obične, koji pored prave osobe postanu najlepši. Poželeću da se i sledeće godine budim sa istom željom – da mi baš ti budeš najdraži deo dana.</p>
             <p>Ti si nešto najlepše što mi se dogodilo u prethodnoj godini, a da nisam ni znao koliko mi je potrebno. U tebi sam pronašao jedan poseban mir, ali i nemir kojem se uvek rado vraćam. Volim tvoju nežnost, tvoju razigranost, tvoje nestašluke, taj osmeh kojim umeš da mi popraviš i najbezvezniji dan. Volim čak i one tvoje poglede kojima mi, bez ijedne izgovorene reči, kažeš više nego što bi mogla čitava jedna knjiga.</p>
@@ -1993,6 +2016,7 @@
             <p>Srećna nam Nova godina, moja najlepša slučajnosti.</p>
             <p>P.S. zaslužila si jedno maloo ❤️</p>
             <p class="ny-letter-sign">Tvoj Kristijan</p>
+            </div>
           </div>
         </div>
 
@@ -2173,11 +2197,11 @@
         <header class="chapter-head reveal visible">
           <p class="chapter-num">V</p>
           <h2 class="chapter-title">Pismo</h2>
-          <p class="chapter-sub">Mali dodatak uz ugovor.</p>
+          <p class="chapter-sub">Novogodišnji dodatak uz ugovor · 31.12.</p>
         </header>
 
         <div class="letter-card reveal visible">
-          <p class="letter-date">10.12.2026.</p>
+          <p class="letter-date">31.12.2026.</p>
           <h2 class="letter-script">Njanjavko,</h2>
           <p>Ako si stigla dovde, onda znaš da ništa od svega ovoga nije važnije od jedne sasvim obične, a meni neprocenjive stvari — koliko mi je lepo s tobom.</p>
           <p>Hteo sam da ti napravim jedno malo mesto kojem možeš da se vratiš kad god poželiš. Da te nasmeje, podseti na nas, izmami ti neki onaj tvoj osmeh i učini da ti makar na trenutak budem malo bliže, čak i kada nisam tu.</p>
@@ -4187,6 +4211,24 @@ window.NMS_SUPABASE = { url: 'https://pqmfsjnpxhpiqedhujto.supabase.co', anonKey
       loadMessages();
     });
   }
+})();
+</script>
+<script>
+/* ---------- novogodisnje pismo: otvaranje koverte ---------- */
+(function(){
+  'use strict';
+  var panel = document.getElementById('ny-letter-panel');
+  var btn = document.getElementById('ny-open-letter');
+  var sealed = document.getElementById('ny-sealed');
+  var body = document.getElementById('ny-letter-body');
+  if(!panel || !btn || !sealed || !body) return;
+  btn.addEventListener('click', function(){
+    panel.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+    sealed.hidden = true;
+    body.hidden = false;
+    body.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
 })();
 </script>
 </body></html>
