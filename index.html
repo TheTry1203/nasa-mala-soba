@@ -1598,6 +1598,24 @@
     .sticker-img{ width:45vw; }
   }
 
+  /* novogodišnji pop-up 2:1 (sadržaj isti, samo ukras) */
+  .score-pop-card{
+    border-color:rgba(201,151,63,.65);
+    box-shadow:inset 0 0 0 7px rgba(255,255,255,.6), inset 0 0 0 8px rgba(179,64,47,.14), 0 0 70px rgba(201,151,63,.22), var(--shadow);
+  }
+  .score-pop-card::before{
+    content:""; position:absolute; left:0; right:0; top:0; height:6px;
+    background:linear-gradient(90deg, #b3402f, #c9973f, #1f5c3d, #c9973f, #b3402f);
+  }
+  .score-pop-card .garland{ height:30px; margin:4px auto 4px; }
+  .pop-flake{
+    position:absolute; pointer-events:none; color:#7fb3d9; font-size:20px; line-height:1;
+    animation:bulbTwinkle 2.2s ease-in-out infinite;
+  }
+  .pop-flake.f1{ left:12px; top:14px; }
+  .pop-flake.f2{ right:36px; top:44px; font-size:15px; animation-delay:-1s; }
+  .pop-flake.f3{ left:18px; bottom:14px; font-size:16px; color:#c9973f; animation-delay:-.5s; }
+
 </style>
 </head>
 <body class="locked">
@@ -2292,6 +2310,10 @@
   <div class="score-pop-backdrop" data-score-close></div>
   <div class="score-pop-card" role="dialog" aria-modal="true" aria-labelledby="score-pop-board">
     <button class="score-pop-close" type="button" data-score-close aria-label="Zatvori">×</button>
+    <div class="garland" data-garland aria-hidden="true"></div>
+    <span class="pop-flake f1" aria-hidden="true">❄</span>
+    <span class="pop-flake f2" aria-hidden="true">❄</span>
+    <span class="pop-flake f3" aria-hidden="true">✨</span>
     <p class="score-pop-kicker">Trenutni rezultat</p>
     <div class="score-pop-row">
       <figure class="score-person boy">
