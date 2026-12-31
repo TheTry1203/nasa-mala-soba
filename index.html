@@ -1708,7 +1708,7 @@
       <button type="submit">Otvori pismo</button>
     </form>
     <p id="gate-error" class="gate-error" role="alert"></p>
-    <div class="gate-dates"><span>10.09.</span><span class="dot"></span><span>10.12.</span></div>
+    <div class="gate-dates"><span>10.09.</span><span class="dot"></span><span>31.12.</span></div>
   </div>
 </div>
 
@@ -2392,10 +2392,7 @@ window.STICKER_IMGS = {
 (function(){
   'use strict';
 
-  const PASSWORD_SWITCH_AT = new Date(2026, 11, 31, 23, 30, 0);
-  function activePassword(){
-    return (new Date() < PASSWORD_SWITCH_AT) ? 'kikiinena1203' : 'postarac';
-  }
+  const PASSWORD = 'postarac';
 
   const gate = document.getElementById('gate');
   const site = document.getElementById('site');
@@ -2403,11 +2400,6 @@ window.STICKER_IMGS = {
   const gateInput = document.getElementById('gate-input');
   const gateError = document.getElementById('gate-error');
   const lockBtn = document.getElementById('lock-btn');
-  const gateText = document.querySelector('.gate-text');
-  if(new Date() < PASSWORD_SWITCH_AT){
-    if(gateText) gateText.textContent = 'Šifra je nešto što samo nas dvoje znamo…';
-    gateInput.placeholder = 'Upiši našu šifru…';
-  }
 
   function normalize(value){
     return value.trim().toLowerCase().replace(/š/g, 's').replace(/đ/g, 'd');
@@ -2439,7 +2431,7 @@ window.STICKER_IMGS = {
 
   gateForm.addEventListener('submit', function(e){
     e.preventDefault();
-    if(normalize(gateInput.value) === activePassword()){
+    if(normalize(gateInput.value) === PASSWORD){
       unlock(true);
     }else{
       gateError.textContent = 'Nije to. Seti se gde je sve počelo.';
